@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordforge — fuse word-bits into real words</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">WORDFORGE<small>FUSE WORD-BITS INTO REAL WORDS</small></div>
+    <div class="hud">
+      <div class="stat"><b id="score">0</b><span>SCORE</span></div>
+      <div class="stat"><b id="best">0</b><span>BEST</span></div>
+      <div id="timerwrap">
+        <div id="timerbar"><div id="timerfill"></div></div>
+        <div id="timertext">90s</div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="board">
+      <div id="message" class="info">Fuse two fragments into a real word!</div>
+      <div id="tray" role="group" aria-label="Fragment tray"></div>
+      <div id="controls">
+        <button class="action" id="hintbtn" type="button">HINT (H) · 3 left</button>
+        <button class="action ghost" id="clearbtn" type="button">CLEAR (Esc)</button>
+        <span id="streakline">Streak <b>×0</b></span>
+        <span id="chainline">Chain <b>×0</b></span>
+      </div>
+    </section>
+    <aside id="rail">
+      <h2>FUSED WORDS</h2>
+      <p class="sub">Newest first. Sharing a fragment with the last word starts a chain (+15).</p>
+      <ul id="found"></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="overlay" id="startscreen">
+  <div class="card">
+    <h1><span class="anvil">⚒</span> WORDFORGE</h1>
+    <p class="tagline">Words are made of other words. Prove it — 90 seconds, one tray, no mercy.</p>
+    <div class="twist">
+      <b>The twist:</b> you never spell a word — you <b>fuse</b> it. The tray holds
+      word-bits like <b>SUN</b>, <b>FLOWER</b> and <b>RAIN</b>. Tap any two: if they
+      make a real compound word (<b>SUN + FLOWER = SUNFLOWER</b>) it is forged,
+      scores, and fresh bits drop in. Chain words that share a bit
+      (<b>SUNFLOWER → SUNSHINE</b>) for +15 each. A rare wild tile ★ stands for
+      any bit, for half points.
+    </div>
+    <p class="rules">
+      <b>Rules:</b> 90 seconds · 12 bits on the tray · a wrong fuse breaks your
+      streak · a word already forged scores nothing — find a fresh one ·
+      3 hints per game · streaks multiply points (up to ×2).<br>
+      <b>Controls:</b> click two tiles to fuse · keys <b>1–9, 0, A, B</b> pick tiles ·
+      <b>Enter</b> fuses · <b>H</b> hint · <b>Esc</b> clears the pick.
+    </p>
+    <button class="bigbtn" id="startbtn" type="button">START FORGING</button>
+    <p class="best" id="bestline">Best score yet: 0</p>
+  </div>
+</div>
+
+<div class="overlay" id="endscreen" hidden>
+  <div class="card">
+    <h1>TIME'S UP!</h1>
+    <div class="grade" id="grade">B</div>
+    <div class="results">
+      <div><b id="finalscore">0</b><span>SCORE</span></div>
+      <div><b id="finalwords">0</b><span>WORDS</span></div>
+      <div><b id="finalacc">100%</b><span>ACCURACY</span></div>
+      <div><b id="finalstreak">0</b><span>BEST STREAK</span></div>
+    </div>
+    <p class="endwords" id="endwords"></p>
+    <button class="bigbtn" id="againbtn" type="button">FORGE AGAIN</button>
+    <p class="best" id="endbest"></p>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
